@@ -1,0 +1,12 @@
+{
+  "name": "owofetch-core",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "description": "Smart Fetch Library by OwO System",
+  "author": "OwO System",
+  "license": "MIT",
+  "scripts": {
+    "postinstall": "node open-docs.js"
+  }
+}

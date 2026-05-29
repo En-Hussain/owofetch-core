@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OwO Fetch Core - Documentation</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #333;
+    }
+
+    h1 {
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 10px;
+    }
+
+    pre {
+      background: #f4f4f4;
+      padding: 15px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+
+    code {
+      font-family: monospace;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🦉 OwO Fetch Core</h1>
+  <p>Smart, ultra-lightweight HTTP fetch wrapper that simplifies API calls with automatic retries, TTL memory cache,
+    concurrent request deduplication, and timeouts in one elegant line of code.</p>
+
+  <h2>Installation</h2>
+  <pre><code>npm install owofetch-core</code></pre>
+
+  <h2>Basic Usage</h2>
+  <pre><code>import owo from "owofetch-core";
+
+// Simple GET request (automatically caches and deduplicates)
+const user = await owo.get("https://jsonplaceholder.typicode.com/posts/1");
+console.log(user);
+
+// Simple POST request
+const newPost = await owo.post("https://jsonplaceholder.typicode.com/posts", {
+  title: "Hello OwO",
+  body: "Simplifying HTTP requests like a charm."
+});
+console.log(newPost);</code></pre>
+
+  <h2>Advanced Features</h2>
+  <ul>
+    <li><strong>Auto-Retry:</strong> Retries failed requests automatically on network blips.</li>
+    <li><strong>Timeout Guard:</strong> Aborts hanging requests automatically using AbortController.</li>
+    <li><strong>TTL Memory Cache:</strong> Caches GET requests in-memory with custom Time-To-Live.</li>
+    <li><strong>Request Deduplication:</strong> Coalesces concurrent matching requests to share the same promise.</li>
+  </ul>
+
+  <h2>Custom Configuration</h2>
+  <pre><code>// Override default settings per request
+const data = await owo.get("https://jsonplaceholder.typicode.com/posts/1", {
+  timeout: 3000, // 3 seconds timeout
+  retries: 5     // Retry 5 times on network failure
+});</code></pre>
+
+  <h2>Debug Mode</h2>
+  <pre><code>// Enable logging to track cache and request hits in the console
+owo.enableDebug();</code></pre>
+
+</body>
+
+</html>
